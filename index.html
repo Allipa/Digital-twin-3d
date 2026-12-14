@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Twin — ตึก 84 & ตึก 85 คณะวิศวกรรมศาสตร์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-container"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay">
+        <div class="loader-card">
+          <div class="spinner"></div>
+          <div class="loader-title">กำลังโหลดโมเดล 3D...</div>
+          <div id="loading-status" class="loader-sub">building_84.glb</div>
+        </div>
+      </div>
+
+      <!-- Top-Left Title & Telemetry -->
+      <header class="hud-header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div>
+            <h1>Digital Twin · คณะวิศวกรรมศาสตร์</h1>
+            <p class="subtitle">ตึก 84 · ตึก 85 · ร้านลุง · ลานจอดรถ · สถานีชาร์จ EV · พื้นที่นั่งหน้าตึก 85</p>
+          </div>
+        </div>
+        <div class="stats-bar" id="stats-bar">
+          <span class="stat-pill" id="stat-instanced">InstancedMesh: —</span>
+          <span class="stat-pill" id="stat-pivots">AC Fan Pivots: —</span>
+          <span class="stat-pill" id="stat-lights">PointLights: —</span>
+        </div>
+      </header>
+
+      <!-- Right Control Panel -->
+      <aside class="control-panel" id="control-panel">
+        <div class="panel-header">
+          <span>แผงควบคุม (Controls)</span>
+          <button id="btn-toggle-panel" class="icon-btn" title="พับ/ขยายแผงควบคุม">−</button>
+        </div>
+
+        <div class="panel-body" id="panel-body">
+          <!-- 1. Camera Mode -->
+          <section class="panel-section">
+            <label class="section-label">1. มุมกล้อง (Camera Mode)</label>
+            <div class="btn-group three-col">
+              <button class="ctrl-btn active" data-camera="perspective">Perspective</button>
+              <button class="ctrl-btn" data-camera="orthographic">Orthographic</button>
+              <button class="ctrl-btn" data-camera="isometric">Isometric</button>
+            </div>
+            <button id="btn-reset-view" class="ctrl-btn full-width secondary">รีเซ็ตมุมกล้อง (Reset View)</button>
+          </section>
+
+          <!-- 2. Raycast Areas -->
+          <section class="panel-section">
+            <label class="section-label">2. พื้นที่สำคัญ (คลิกบนโมเดลหรือเลือกด้านล่าง)</label>
+            <div class="area-list" id="area-list"></div>
+          </section>
+
+          <!-- 3. Day-to-Night Lighting (6 Periods) -->
+          <section class="panel-section">
+            <div class="section-header-row">
+              <label class="section-label">3. ช่วงเวลา (เช้ามืด – ค่ำ)</label>
+              <span id="time-display" class="time-badge">12:00 · เที่ยง</span>
+            </div>
+            <input
+              type="range"
+              id="time-slider"
+              min="4.5"
+              max="22.5"
+              step="0.05"
+              value="12"
+              class="slider"
+            />
+            <div class="btn-group three-col">
+              <button class="ctrl-btn small" data-time="5.25">เช้ามืด</button>
+              <button class="ctrl-btn small" data-time="7.0">เช้า</button>
+              <button class="ctrl-btn small active" data-time="12.0">เที่ยง</button>
+              <button class="ctrl-btn small" data-time="15.0">บ่าย</button>
+              <button class="ctrl-btn small" data-time="17.75">เย็น</button>
+              <button class="ctrl-btn small" data-time="20.5">ค่ำ</button>
+            </div>
+            <button id="btn-play-time" class="ctrl-btn full-width secondary">▶ เล่นจำลองเวลาอัตโนมัติ</button>
+          </section>
+
+          <!-- 4. Point Lights (Streetlights & Car Headlights) -->
+          <section class="panel-section">
+            <label class="section-label">4. ไฟเสาไฟ & ไฟหน้ารถ (Point Lights)</label>
+            <div class="btn-group three-col">
+              <button class="ctrl-btn active" data-pointlight="auto">Auto</button>
+              <button class="ctrl-btn" data-pointlight="on">เปิด (ON)</button>
+              <button class="ctrl-btn" data-pointlight="off">ปิด (OFF)</button>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Bottom Hint -->
+      <div class="bottom-hint">
+        คลิกซ้ายลาก: หมุนมุมกล้อง · คลิกขวาลาก: เลื่อนตำแหน่ง · ล้อเมาส์: ซูม · คลิกที่อาคาร/พื้นที่: โฟกัสและแสดงข้อมูล
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
